@@ -1,0 +1,11 @@
+[
+  {
+    "cardSerialNumber": "SID-000001",
+    "holderId": "HOLDER-000001",
+    "holderFullName": "Sample Holder One",
+    "birthDate": "1990-01-01",
+    "issueDate": "2026-06-03",
+    "expiryDate": "2031-06-03",
+    "personalizationBatchId": "BATCH-20260603-001"
+  }
+]

@@ -1,0 +1,36 @@
+# macOS and IDE noise
+.DS_Store
+.idea/
+*.iml
+
+# Gradle output
+.gradle/
+build/
+out/
+
+# JavaCard build output
+*.cap
+*.exp
+*.jca
+*.ijc
+
+# Python local state
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+dist/
+*.egg-info/
+
+# Local card tooling output
+logs/
+reports/
+tmp/
+
+# Local secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+local.properties
+*.local

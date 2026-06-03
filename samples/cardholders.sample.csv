@@ -1,0 +1,2 @@
+cardSerialNumber,holderId,holderFullName,birthDate,issueDate,expiryDate,personalizationBatchId
+SID-000001,HOLDER-000001,Sample Holder One,1990-01-01,2026-06-03,2031-06-03,BATCH-20260603-001
