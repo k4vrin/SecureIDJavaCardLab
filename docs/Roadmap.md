@@ -11,6 +11,7 @@ Update this section after each implementation step that adds, removes, renames, 
 ```text
 .
 ├── README.md
+├── PROJECT_STRUCTURE.md
 ├── build.gradle.kts
 ├── gradle.properties
 ├── gradle
@@ -111,50 +112,51 @@ Goal: Define the command contract before implementing card logic so the applet, 
 
 ### Steps
 
-- [ ] Create `docs/apdu/APDU-Spec.md`.
-- [ ] Create `docs/apdu/Status-Words.md`.
-- [ ] Create `docs/apdu/Command-Map.md`.
-- [ ] Define SecureID application AID.
-- [ ] Define proprietary CLA value.
-- [ ] Define `SELECT` command behavior.
-- [ ] Define `GET_CARD_INFO` command behavior.
-- [ ] Define `VERIFY_PIN` command behavior.
-- [ ] Define `CHANGE_PIN` command behavior.
-- [ ] Define `INITIALIZE_PERSONALIZATION` command behavior.
-- [ ] Define `UPDATE_IDENTITY` command behavior.
-- [ ] Define `COMPLETE_PERSONALIZATION` command behavior.
-- [ ] Define `READ_IDENTITY` command behavior.
-- [ ] Define `SELECT_FILE` command behavior.
-- [ ] Define `READ_BINARY` command behavior.
-- [ ] Define `UPDATE_BINARY` command behavior.
-- [ ] Define `GET_ACCESS_CONDITIONS` command behavior.
-- [ ] Define `GET_LIFECYCLE_STATE` command behavior.
-- [ ] Define `BLOCK_CARD` command behavior.
-- [ ] Define `UNBLOCK_CARD` command behavior.
-- [ ] Define `GET_CHALLENGE` command behavior.
-- [ ] Define `AUTHENTICATE_HOST` command behavior.
-- [ ] Define protected command envelope format.
-- [ ] Define response data encoding rules.
-- [ ] Define field length limits for identity data.
-- [ ] Define status word catalog.
-- [ ] Define success status word `9000`.
-- [ ] Define unknown instruction status word.
-- [ ] Define malformed APDU status word.
-- [ ] Define insufficient security status word.
-- [ ] Define lifecycle violation status word.
-- [ ] Define PIN retry status word pattern `63Cx`.
-- [ ] Define blocked PIN status word.
-- [ ] Define missing required identity field status word.
-- [ ] Define secure messaging failure status words.
-- [ ] Add APDU examples for each command.
-- [ ] Add failure examples for security and lifecycle errors.
+- [ ] Write `docs/apdu/APDU-Spec.md` with the protocol overview, command list, and document conventions.
+- [ ] Write `docs/apdu/Status-Words.md` with the complete status word catalog and one-line meanings.
+- [ ] Write `docs/apdu/Command-Map.md` that maps each command name to its `CLA`, `INS`, `P1`, and `P2` values.
+- [ ] Define the SecureID application AID and record it in the APDU spec.
+- [ ] Define the proprietary `CLA` value and note whether any standard `CLA` values are also accepted.
+- [ ] Define the `SELECT` command request and response shape.
+- [ ] Define the `GET_CARD_INFO` command request and response shape.
+- [ ] Define the `VERIFY_PIN` command request, retry behavior, and failure responses.
+- [ ] Define the `CHANGE_PIN` command request, preconditions, and failure responses.
+- [ ] Define the `INITIALIZE_PERSONALIZATION` command request and state transition rules.
+- [ ] Define the `UPDATE_IDENTITY` command request, required fields, and field validation rules.
+- [ ] Define the `COMPLETE_PERSONALIZATION` command request and lock behavior.
+- [ ] Define the `READ_IDENTITY` command request and access rules.
+- [ ] Define the `SELECT_FILE` command request and file selection rules.
+- [ ] Define the `READ_BINARY` command request and access rules.
+- [ ] Define the `UPDATE_BINARY` command request and write rules.
+- [ ] Define the `GET_ACCESS_CONDITIONS` command request and support-only response rules.
+- [ ] Define the `GET_LIFECYCLE_STATE` command request and response shape.
+- [ ] Define the `BLOCK_CARD` command request and authorized state transition.
+- [ ] Define the `UNBLOCK_CARD` command request and authorized state transition.
+- [ ] Define the `GET_CHALLENGE` command request and nonce response shape.
+- [ ] Define the `AUTHENTICATE_HOST` command request and host-authentication response shape.
+- [ ] Define the protected command envelope format for secure messages.
+- [ ] Define the response data encoding rules for card info, identity fields, and status metadata.
+- [ ] Define field length limits and encoding rules for identity data.
+- [ ] Define the success status word `9000` and list the commands that use it.
+- [ ] Define the unknown instruction status word and when it is returned.
+- [ ] Define the malformed APDU status word and when it is returned.
+- [ ] Define the insufficient security status word and when it is returned.
+- [ ] Define the lifecycle violation status word and when it is returned.
+- [ ] Define the PIN retry status word pattern `63Cx` and the meaning of `x`.
+- [ ] Define the blocked PIN status word and when it is returned.
+- [ ] Define the missing required identity field status word and when it is returned.
+- [ ] Define the secure messaging failure status words and their failure modes.
+- [ ] Add at least one success APDU example for each command.
+- [ ] Add at least one failure APDU example for each security and lifecycle error class.
+- [ ] Add a short implementation note in the spec that the applet should follow the documented contract exactly.
 
 ### Acceptance Criteria
 
-- [ ] Every planned command has `CLA`, `INS`, `P1`, `P2`, `Lc`, `Data`, `Le`, response data, success status word, and failure status words.
-- [ ] Command names and INS values are stable enough to implement.
-- [ ] Documentation clearly marks all cryptography and identity data as test-only.
-- [ ] Applet constants can be generated or manually copied from the command map without ambiguity.
+- [ ] Each planned command has a documented request shape, response shape, and status word behavior.
+- [ ] The AID, `CLA`, and `INS` values are stable enough for applet and simulator implementation.
+- [ ] The documentation clearly separates baseline commands from later secure-messaging and personalization commands.
+- [ ] The APDU spec is specific enough that the applet constants can be implemented without guesswork.
+- [ ] All cryptography and identity data are clearly marked as test-only.
 
 ## Phase 2: Minimal JavaCard Applet
 
@@ -162,33 +164,34 @@ Goal: Implement the smallest applet that can be selected and queried through the
 
 ### Steps
 
-- [ ] Add `SecureIdApplet`.
-- [ ] Add `AppletConstants`.
-- [ ] Add `Instruction`.
-- [ ] Add `StatusWords`.
-- [ ] Add applet install method.
-- [ ] Add applet registration with configured AID.
-- [ ] Add APDU dispatcher method.
-- [ ] Add CLA validation.
-- [ ] Add INS validation.
-- [ ] Add `SELECT` handling.
-- [ ] Add `GET_CARD_INFO` handling.
-- [ ] Encode applet version in `GET_CARD_INFO`.
-- [ ] Encode lifecycle state in `GET_CARD_INFO`.
-- [ ] Encode personalization state in `GET_CARD_INFO`.
-- [ ] Return documented status words for unknown CLA.
-- [ ] Return documented status words for unknown INS.
+- [ ] Add a `SecureIdApplet` class skeleton in the applet module.
+- [ ] Add an `AppletConstants` holder for the AID, `CLA`, and version bytes.
+- [ ] Add an `Instruction` definition for `SELECT` and `GET_CARD_INFO`.
+- [ ] Add a `StatusWords` definition for success, unknown CLA, and unknown INS responses.
+- [ ] Add the applet install method with the configured AID.
+- [ ] Register the applet instance during installation.
+- [ ] Add a single APDU dispatcher entrypoint.
+- [ ] Validate the `CLA` byte before dispatching instructions.
+- [ ] Validate the `INS` byte before dispatching instructions.
+- [ ] Implement `SELECT` handling as an applet selection response.
+- [ ] Implement `GET_CARD_INFO` handling with deterministic output bytes.
+- [ ] Encode the applet version bytes in `GET_CARD_INFO`.
+- [ ] Encode the lifecycle state bytes in `GET_CARD_INFO`.
+- [ ] Encode the personalization state bytes in `GET_CARD_INFO`.
+- [ ] Return the documented status word for unknown `CLA` values.
+- [ ] Return the documented status word for unknown `INS` values.
 - [ ] Add JavaCard-safe byte constants for version and state values.
-- [ ] Avoid applet runtime use of Java collections.
-- [ ] Avoid applet runtime use of strings except static development constants if required by tooling.
+- [ ] Keep the applet runtime free of Java collections.
+- [ ] Keep the applet runtime free of string parsing and string concatenation.
+- [ ] Add minimal internal helpers only if they reduce dispatcher duplication.
 
 ### Acceptance Criteria
 
-- [ ] Simulator can install the applet.
-- [ ] Simulator can select the applet by AID.
-- [ ] `GET_CARD_INFO` returns deterministic bytes.
-- [ ] Unknown commands return documented status words.
-- [ ] `./gradlew :card-simulator:test` succeeds.
+- [ ] The simulator can install the applet with the documented AID.
+- [ ] The simulator can select the applet by AID.
+- [ ] `GET_CARD_INFO` returns the same bytes on repeated runs.
+- [ ] Unknown `CLA` and `INS` values return the documented status words.
+- [ ] The phase can be verified with a focused simulator test run.
 
 ## Phase 3: Simulator Test Harness
 
@@ -346,8 +349,8 @@ Goal: Provide a host-side CLI that can run the same command flows against the si
 
 ### Steps
 
-- [ ] Add Java application plugin to `apdu-client-java`.
-- [ ] Add CLI entrypoint.
+- [x] Add Java application plugin to `apdu-client-java`.
+- [x] Add CLI entrypoint.
 - [ ] Add APDU command value object.
 - [ ] Add APDU response value object.
 - [ ] Add hex encoding helper.
